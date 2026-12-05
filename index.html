@@ -34,6 +34,19 @@
       font-weight: bold;}
     .oslava {
       background-color: #ff6f1e}
+    #pole,
+    #tlacidlo2 {
+      font-size: 24px;
+      padding: 12px 20px;}
+    #pole {
+      width: 120px;}
+    #tlacidlo2 {
+      touch-action: manipulation; /* mobil pri ťukaní nezväčšuje */}
+    #sprava1 {
+      font-size: 32px;
+      font-weight: bold;}
+    .vyhra {
+      background-color: #ff6f1e;}
   </style>
 </head>
 <center><body>
@@ -66,11 +79,18 @@
  
   <button id="tlacidlo">Prepni</button>
 
-  <h2>Klikačka</h1>
+  <h2>Klikačka</h2>
   <p id="info">Koľko klikov stihneš za 1 sekundu?</p>
   <button id="tlacidlo1">Klikaj</button>
   <p>Kliky: <span id="pocet">0</span></p>
   <p id="sprava"></p>
+
+  <h2>Hádaj číslo</h2>
+  <p>Myslím si číslo od 1 do 100.</p>
+  <input id="pole" type="number">
+  <button id="tlacidlo2">Skús</button>
+  <p id="sprava1"></p>
+  <p>Pokusy: <span id="pokusy">0</span></p>
 
   <script>
   const tlacidlo = document.querySelector('#tlacidlo');
@@ -94,6 +114,24 @@
       if (pocet >= 9) {sprava.textContent = 'Legenda';}
       else if (pocet >= 6) {sprava.textContent = 'Raketa';}
       else {sprava.textContent = 'Slimák';}});
+  </script>
+
+  <script>
+    const pole = document.querySelector('#pole');
+    const tlacidlo2 = document.querySelector('#tlacidlo2');
+    const sprava1 = document.querySelector('#sprava1');
+    const vypis1 = document.querySelector('#pokusy');
+    const tajne = Math.floor(Math.random() * 100) + 1;
+    let pokusy = 0;
+    tlacidlo2.addEventListener('click',() => {
+      const tip = Number(pole.value);
+      pokusy = pokusy + 1;
+      vypis1.textContent = pokusy;
+      if (tip === tajne) {
+	sprava1.textContent = 'Trefa!';
+	tlacidlo2.disabled = true;}
+      else if (tip < tajne) {sprava1.textContent = 'Viac';}
+      else {sprava1.textContent = 'Menej';}});
   </script>
 </body></center>
 </html>
