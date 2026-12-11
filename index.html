@@ -47,6 +47,17 @@
       font-weight: bold;}
     .vyhra {
       background-color: #ff6f1e;}
+    #pole1,
+    #tlacidlo3 {
+      font-size: 24px;
+      padding: 12px 20px;}
+    #pole1 {
+      width: 5em;}
+    #tlacidlo3 {
+      touch-action: manipulation; /* mobil pri ťukaní nezväčšuje */}
+    #kocky {
+      font-size: 40px;
+      font-weight: bold;}
   </style>
 </head>
 <center><body>
@@ -92,6 +103,13 @@
   <p id="sprava1"></p>
   <p>Pokusy: <span id="pokusy">0</span></p>
 
+  <h2>Kocky</h2>
+  <input id="pole1" type="number" value="5">
+  <button id="tlacidlo3">Hoď</button>
+  <p id="kocky"></p>
+  <p>Spolu: <span id="spolu">0</span></p>
+  <p id="sprava2"></p>
+
   <script>
   const tlacidlo = document.querySelector('#tlacidlo');
   tlacidlo.addEventListener('click', () => {
@@ -132,6 +150,28 @@
 	tlacidlo2.disabled = true;}
       else if (tip < tajne) {sprava1.textContent = 'Viac';}
       else {sprava1.textContent = 'Menej';}});
+  </script>
+
+  <script>
+    const pole1 = document.querySelector('#pole1');
+    const tlacidlo3 = document.querySelector('#tlacidlo3');
+    const kocky = document.querySelector('#kocky');
+    const spolu = document.querySelector('#spolu');
+    const sprava2 = document.querySelector('#sprava2');
+    tlacidlo3.addEventListener('click',() => {
+      const pocet = Number(pole1.value);
+      let vysledok = '';
+      let sucet = 0;
+      let sestky = 0;
+      for (let i = 0; i < pocet; i = i + 1) {
+	const hod = Math.floor(Math.random() * 6) + 1;
+	vysledok = vysledok + hod + ' ';
+	sucet = sucet + hod;
+	if (hod === 6) {
+	  sestky = sestky + 1;}}
+	kocky.textContent = vysledok;
+	spolu.textContent = sucet;
+	sprava2.textContent = 'Šestky: ' + sestky;});
   </script>
 </body></center>
 </html>
